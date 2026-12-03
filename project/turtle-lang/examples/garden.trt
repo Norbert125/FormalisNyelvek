@@ -1,0 +1,100 @@
+# Garden: grass, a flower with leaves and two petal layers, and a sun.
+# Turtle starts at the center (0, 0) facing up.
+
+# --- grass: zigzag along the bottom ---
+pen up
+back 260
+left 90
+forward 380
+right 180
+pen down
+color green
+repeat 38 {
+  left 60
+  forward 20
+  right 120
+  forward 20
+  left 60
+}
+
+# --- stem with two leaves ---
+pen up
+right 180
+forward 380
+right 90
+pen down
+forward 130
+right 15
+repeat 2 {
+  repeat 20 { forward 4  right 3 }
+  right 120
+}
+left 90
+repeat 2 {
+  repeat 20 { forward 4  right 3 }
+  right 120
+}
+right 75
+forward 190
+
+# --- flower head: outer layer cycles 3 colors, inner layer is yellow ---
+let step = 5
+let layer = 0
+repeat 2 {
+  let k = 0
+  repeat 12 {
+    if layer == 0 {
+      if k == 0 { color red } else {
+        if k == 1 { color orange } else { color purple }
+      }
+    } else {
+      color yellow
+    }
+    # one petal: two 60-degree arcs
+    repeat 2 {
+      repeat 20 { forward step  right 3 }
+      right 120
+    }
+    right 30
+    let k = k + 1
+    if k == 3 { let k = 0 }
+  }
+  let step = step - 2
+  let layer = layer + 1
+  right 15
+}
+left 30
+
+# --- flower center: small circle around the current point ---
+pen up
+left 90
+forward 15
+right 90
+pen down
+color orange
+repeat 36 { forward 2.6  right 10 }
+
+# --- sun in the top-left: alternating long and short rays ---
+pen up
+right 90
+forward 15
+right 180
+forward 290
+right 90
+forward 150
+let long = 1
+repeat 16 {
+  pen up
+  forward 28
+  pen down
+  if long == 1 { forward 30  back 30 } else { forward 15  back 15 }
+  pen up
+  back 28
+  right 22.5
+  let long = 1 - long
+}
+left 90
+forward 20
+right 90
+pen down
+repeat 36 { forward 3.5  right 10 }

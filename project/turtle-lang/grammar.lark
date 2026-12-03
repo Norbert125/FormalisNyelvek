@@ -1,0 +1,39 @@
+start: stmt*
+
+?stmt: let_stmt
+     | move_stmt
+     | turn_stmt
+     | pen_stmt
+     | color_stmt
+     | repeat_stmt
+     | if_stmt
+
+let_stmt: "let" NAME "=" expr
+!move_stmt: ("forward" | "back") expr
+!turn_stmt: ("left" | "right") expr
+!pen_stmt: "pen" ("up" | "down")
+color_stmt: "color" NAME
+repeat_stmt: "repeat" expr block
+if_stmt: "if" cond block ("else" block)?
+block: "{" stmt* "}"
+
+cond: expr COMPOP expr
+
+?expr: expr "+" term   -> add
+     | expr "-" term   -> sub
+     | term
+?term: term "*" atom   -> mul
+     | term "/" atom   -> div
+     | atom
+?atom: NUMBER          -> number
+     | NAME            -> var
+     | "(" expr ")"
+
+COMPOP: "==" | "!=" | "<=" | ">=" | "<" | ">"
+
+COMMENT: "#" /[^\n]*/
+%import common.CNAME -> NAME
+%import common.NUMBER
+%import common.WS
+%ignore WS
+%ignore COMMENT

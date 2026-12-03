@@ -1,0 +1,2 @@
+# expect: SyntaxError line 2
+pen sideways

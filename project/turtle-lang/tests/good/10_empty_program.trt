@@ -1,0 +1,3 @@
+# expect: 0 segments
+# only comments and an empty block
+repeat 3 { }

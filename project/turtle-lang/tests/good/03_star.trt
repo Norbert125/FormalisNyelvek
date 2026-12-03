@@ -1,0 +1,5 @@
+# expect: 5 segments
+repeat 5 {
+  forward 100
+  right 144
+}

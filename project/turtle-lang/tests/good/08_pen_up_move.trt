@@ -1,0 +1,5 @@
+# expect: 1 segments
+pen up
+forward 50
+pen down
+forward 50

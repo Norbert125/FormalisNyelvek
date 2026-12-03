@@ -1,0 +1,2 @@
+# expect: SemanticError line 2
+forward size

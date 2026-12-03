@@ -1,0 +1,7 @@
+# expect: 2 segments
+   # indented comment
+forward    30   # trailing comment
+
+
+   right 90
+	forward 30

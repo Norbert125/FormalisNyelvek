@@ -1,0 +1,6 @@
+# expect: SyntaxError line 6
+repeat 4 {
+  forward 40
+  right 90
+}
+}

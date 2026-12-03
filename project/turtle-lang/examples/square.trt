@@ -1,0 +1,7 @@
+# red square. Change 4 -> 5 and 90 -> 72 for a pentagon.
+let size = 40
+color red
+repeat 4 {
+  forward size
+  right 90
+}

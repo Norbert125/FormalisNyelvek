@@ -1,0 +1,6 @@
+# expect: 8 segments
+let a = 2 * (3 + 1)
+repeat a {
+  forward 20
+  right 45
+}

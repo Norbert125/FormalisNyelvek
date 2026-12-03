@@ -1,0 +1,8 @@
+# expect: 12 segments
+repeat 3 {
+  repeat 4 {
+    forward 30
+    right 90
+  }
+  right 30
+}

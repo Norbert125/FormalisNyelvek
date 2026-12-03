@@ -1,0 +1,2 @@
+# expect: LexicalError line 2
+forward 50 @

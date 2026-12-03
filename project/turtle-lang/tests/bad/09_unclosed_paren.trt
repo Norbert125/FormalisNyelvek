@@ -1,0 +1,3 @@
+# expect: SyntaxError line 3
+forward (10 + 5
+right 90

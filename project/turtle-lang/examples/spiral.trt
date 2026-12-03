@@ -1,0 +1,11 @@
+# spiral of growing squares
+color blue
+let size = 10
+repeat 20 {
+  repeat 4 {
+    forward size
+    right 90
+  }
+  let size = size + 5
+  right 18
+}
